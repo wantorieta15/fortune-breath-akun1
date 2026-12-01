@@ -41,6 +41,10 @@ def publish(cfg):
     with open(path, "w", encoding="utf-8", newline="") as stream:
         stream.write(cfg["text"])
     os.chmod(path, 0o644)
+    with open(path, "r", encoding="utf-8", newline="") as stream:
+        written = stream.read()
+    if sha_of(written) != cfg["sha256"]:
+        raise ValueError("written entry.txt does not match frozen SHA-256")
     print("wrote %s (%d chars)" % (path, len(cfg["text"])))
 
 
